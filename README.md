@@ -1,101 +1,272 @@
-# Hotel Scalibur 2.1 | Executivo Premium
+# Hotel Scalibur 2.1.1 | Executivo Premium
 
-**UNIBALSAS — ADS — projeto acadêmico individual.**  
-Sistema de gestão operacional, estoque e consumo. Referência: TED 3 (SRS, 18/11/2026), TED 4 consolidada e revisão 3.0. Use somente dados sintéticos. Não homologado pelo hotel.
+![Versão](https://img.shields.io/badge/versão-2.1.1-142637)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
+![SQLite](https://img.shields.io/badge/SQLite-Banco_de_dados-003B57)
+![Testes](https://img.shields.io/badge/suíte-82_testes-238636)
+[![Integração contínua](https://github.com/vmunizx/Hotel-Scalibur-TED-4/actions/workflows/tests.yml/badge.svg)](https://github.com/vmunizx/Hotel-Scalibur-TED-4/actions)
 
-A revisão 2.1 parte da versão 2.0.2 (correções de SQLite/Windows e autenticação CSRF). Reorganiza a interface conforme os problemas identificados pelo acadêmico durante os testes práticos. Não altera as sete tabelas existentes; cria somente dois índices auxiliares. A versão 2.0.2 deve permanecer em um commit/tag separado e os bancos de dados fora do Git.
+Sistema de gestão operacional e controle de estoque desenvolvido como projeto acadêmico individual do curso de Análise e Desenvolvimento de Sistemas do Centro Universitário de Balsas — UNIBALSAS, na disciplina de Análise e Engenharia de Sistemas.
 
-## Executar
+**Entrega acadêmica:** TED 4 — Documento Formal de Requisitos do Sistema, revisão 4.0.  
+**Versão do software:** 2.1.1 — Executivo Premium.  
+**Situação:** protótipo funcional validado em ambiente acadêmico, com dados sintéticos, sem homologação comercial pelo hotel.
 
-Requisito: Python 3.10 ou superior. O servidor usa a biblioteca padrão; nenhuma instalação de dependências é obrigatória.
+## 1. Objetivo
 
-**Codespaces:** abra o terminal no diretório que contém `app.py`. Antes de atualizar uma instalação existente, leia [Atualização segura 2.1](docs/ATUALIZACAO_2_1.md).
+Integrar o registro de consumos de hóspedes ou quartos ao controle de estoque, evitando lançamentos repetidos e apoiando a gestão por meio de saldos, alertas, históricos e relatórios. O sistema separa as responsabilidades do atendente e do gestor e mantém registros auditáveis das operações.
 
-Para uma base de demonstração nova (não execute o primeiro comando se `data/demo.db` já existir):
+O projeto consolida o Documento de Visão (TED 1), o Product Requirements Document (TED 2) e a Software Requirements Specification (TED 3) na TED 4. A linha de base contém 11 requisitos funcionais, 6 requisitos não funcionais, 9 regras de negócio e 8 histórias de usuário. A implementação acadêmica não implica aprovação externa de todos os requisitos.
 
-```sh
+## 2. Funcionalidades
+
+| Funcionalidade | Gestor | Atendente |
+|---|:---:|:---:|
+| Painel operacional | Sim | Sim |
+| Consulta de produtos e saldos | Sim | Sim |
+| Histórico de movimentações | Sim | Sim |
+| Registro de consumo e baixa integrada | Sim | Sim |
+| Cadastro e manutenção de produtos | Sim | Não |
+| Entradas e retiradas administrativas | Sim | Não |
+| Relatórios e exportação CSV | Sim | Não |
+| Administração de usuários | Sim | Não |
+| Auditoria | Sim | Não |
+| Backup | Sim | Não |
+
+O estoque administrativo permite editar e desativar produtos sem apagar seu histórico. Retiradas administrativas exigem justificativa. O servidor verifica as permissões, independentemente da visibilidade das opções no menu.
+
+## 3. Evolução do projeto
+
+| Versão | Evolução |
+|---|---|
+| 1.0 | Núcleo inicial de consumo, estoque e persistência. |
+| 2.0 | Identidade Executivo Premium, painel e recursos administrativos. |
+| 2.0.2 | Correções de compatibilidade SQLite/Windows e autenticação CSRF; 52 testes Python. |
+| 2.1 | Pesquisa, paginação, estoque administrativo, formulários assíncronos e ampliação dos testes. |
+| 2.1.1 | Correção do menu lateral, validação prática e publicação com integração contínua aprovada. |
+
+### Melhorias implementadas na linha 2.1
+
+| ID | Melhoria |
+|---|---|
+| MC01 | Notificações contextuais nos formulários |
+| MC02 | Preservação dos campos após erros, exceto senha inválida |
+| MC03 | Seleção padronizada de unidades de medida |
+| MC04 | Bloqueio de cliques repetidos durante o envio |
+| MC05 | Requisições assíncronas com Fetch API |
+| MC06 | Cabeçalho permanente |
+| MC07 | Rolagem independente do conteúdo |
+| MC08 | Estoque administrativo exclusivo do gestor |
+| MC09 | Consulta de produtos pelo atendente |
+| MC10 | Paginação de produtos no SQLite |
+| MC11 | Pesquisa por nome e código |
+| MC12 | Filtros por situação |
+| MC13 | Gerenciamento individual dos produtos |
+| MC14 | Painel resumido, com até cinco alertas e cinco movimentos recentes do mês |
+| MC15 | Ampliação dos testes automatizados |
+| MC16 | Atualização da documentação e rastreabilidade |
+| MC17 | Menu lateral em coluna única com rolagem vertical independente |
+
+## 4. Tecnologias e arquitetura
+
+- Python 3.10 ou superior: servidor HTTP e regras de negócio, utilizando a biblioteca padrão.
+- SQLite: persistência relacional, transações e índices auxiliares.
+- HTML, CSS e JavaScript: interface web responsiva e validação dos formulários.
+- unittest e Node.js: testes automatizados.
+- Git e GitHub Actions: versionamento e integração contínua.
+- GitHub Codespaces: execução e desenvolvimento remoto.
+
+```text
+Navegador (HTML / CSS / JavaScript)
+             |
+          app.py
+       HTTP e acesso
+             |
+ services / extensions / inventory
+       Regras de negócio
+             |
+ models.py / persistence.py
+             |
+           SQLite
+```
+
+### Organização do código
+
+| Arquivo ou pasta | Responsabilidade |
+|---|---|
+| `app.py` | Rotas, sessão, autorização, CSRF e respostas HTTP/JSON |
+| `models.py` | Modelos de domínio e conceitos de orientação a objetos |
+| `services.py` | Regras de negócio da linha de base |
+| `extensions.py` | Extensões da versão 2.0 (SistemaV2) |
+| `inventory.py` | SistemaV21, pesquisa, paginação e retiradas |
+| `views21.py` | Componentes HTML de estoque |
+| `persistence.py` | SQLite, transações, conexões e hashes scrypt |
+| `restore.py` | Recuperação para um novo banco |
+| `static/` | Estilos, interação e validação JavaScript |
+| `scripts/demo.py` | Geração de dados sintéticos |
+| `tests/`, `js_tests/` | Testes automatizados |
+| `browser_tests/` | Testes opcionais de navegador |
+| `.github/workflows/` | Integração contínua |
+| `docs/` | Rastreabilidade, UML, mudanças e evidências |
+
+## 5. Como executar
+
+Não é necessário instalar dependências externas para executar o servidor. É necessário ter Python 3.10 ou superior.
+
+### No GitHub Codespaces
+
+1. No repositório, selecione **Code → Codespaces → Create codespace on main** ou abra um ambiente existente.
+2. Abra o terminal no diretório que contém `app.py`.
+3. Se ainda não existir `data/demo.db`, crie a base sintética:
+
+```bash
 python scripts/demo.py data/demo.db
+```
+
+4. Inicie o servidor:
+
+```bash
 python app.py --db data/demo.db
 ```
 
-No Codespaces, abra a aba Portas, encaminhe a 8000 se necessário, mantenha a visibilidade privada e abra o endereço encaminhado. Localmente, use http://127.0.0.1:8000/. Encerre com Ctrl+C. Para outra porta, use `--port 8080`. `python app.py` usa `data/scalibur.db` por padrão.
+5. Na aba **Portas**, encaminhe a porta 8000, se necessário. Mantenha-a privada e abra o endereço encaminhado pelo Codespaces.
+
+### No computador local
+
+Clone o repositório, entre na pasta e siga os comandos de criação da base e inicialização acima:
+
+```bash
+git clone https://github.com/vmunizx/Hotel-Scalibur-TED-4.git
+cd Hotel-Scalibur-TED-4
+```
+
+Abra http://127.0.0.1:8000/ no navegador. Para encerrar, pressione `Ctrl+C` no terminal. Para usar outra porta, acrescente `--port 8080` ao comando de inicialização. Sem `--db`, a aplicação utiliza `data/scalibur.db`.
+
+### Contas de demonstração
 
 | Usuário | Senha de demonstração | Perfil |
 |---|---|---|
-| gestor | Demo@2026 | Gestor |
-| atendente | Demo@2026 | Atendente |
+| `gestor` | `Demo@2026` | Gestor |
+| `atendente` | `Demo@2026` | Atendente |
 
-Essas contas são sintéticas e conhecidas publicamente. Não use dados ou credenciais reais. O script de demonstração não sobrescreve arquivo existente; escolha outro nome de banco para recomeçar.
+Essas credenciais são públicas e destinadas exclusivamente à base sintética. Não utilize credenciais ou dados reais. Não recrie o banco para retomar uma demonstração existente; o script não sobrescreve uma base existente.
 
-## O que mudou
+## 6. Testes e integração contínua
 
-- Cabeçalho permanente; navegação lateral e área de conteúdo com rolagens próprias. No celular a navegação fica em uma faixa acima do conteúdo.
-- Painel resumido: métricas reais, gráfico semanal (contagem de eventos) e até cinco alertas e cinco movimentos recentes do mês. Links para as listas completas.
-- Consulta de produtos em modo leitura para os dois perfis. Estoque administrativo exclusivo do gestor, com cadastro e ações individuais de edição, ativação, desativação, entrada, retirada justificada e histórico. A retirada é uma saída administrativa sem consumo; mantém data, autor, justificativa e registro para estorno. Produtos inativos não são apagados.
-- Pesquisa literal por nome/código, ignorando caixa e acentos; filtros por situação; paginação em SQLite (5, 10, 20 ou 50 produtos). A ordenação inclui identificador para desempate. O banco retorna apenas a página solicitada; contagem e pesquisa textual ainda podem percorrer registros, e a seleção de produtos no consumo ainda carrega os produtos ativos.
-- Formulários POST enviam dados por Fetch API e recebem JSON quando JavaScript está disponível. Falhas ficam na própria tela e preservam campos (exceto senha inválida de login, limpa por segurança). Em sucesso, o conteúdo principal é renovado e há notificação; login e logout recarregam a página. Consultas de formulários GET também são assíncronas. Links comuns seguem a navegação HTML. Sem JavaScript, continua disponível o fluxo anterior de envio HTML, inclusive página de erro.
-- Validação instantânea de quantidades agregadas por produto e saldo exibido, alerta de mínimo previsto, campos numéricos com limites e unidades padronizadas. Valores antigos não padronizados continuam no banco até edição pelo gestor. Quantidades permanecem inteiras; alterar unidade não converte saldos históricos.
-- Botão fica indisponível enquanto a solicitação está em andamento. A chave de idempotência original do consumo permanece ativa no servidor, inclusive em reenvios. Outros formulários não têm chave persistente de idempotência; se houver dúvida de rede, conferir histórico antes de repetir. O bloqueio de botão não substitui validação no servidor.
-- Mantém autenticação com hash, expiração de sessão, CSRF, autorização no servidor, transação SQLite, auditoria, relatórios, CSV e backup.
+A suíte desenvolvida contém **75 testes Python e 7 testes JavaScript**, totalizando 82 casos. A medição anterior registrou 97% de cobertura de linhas nos oito módulos Python da aplicação. Esse indicador não abrange JavaScript, navegador ou cobertura de todos os caminhos de execução.
 
-## Testes
+### Executar testes Python
 
-```sh
+```bash
 python -m unittest discover -s tests -v
 ```
 
-Execução registrada em Linux/Python 3.13.5: **75 testes aprovados (52 anteriores + 23 novos)**. Veja `docs/resultado_testes.txt`.
+### Executar testes JavaScript
 
-Testes da lógica do cliente, opcionais para quem possui Node.js 18+:
+Requer Node.js 18 ou superior; não exige instalação de pacotes npm.
 
-```sh
+```bash
 node --check static/ui.js
 node --test js_tests/validation.test.js
 ```
 
-**7 testes JavaScript aprovados** com Node 22.16.0. Não exigem dependências npm. `docs/resultado_js.txt` registra a execução. Cobertura de linhas Python: **97%**, com Coverage.py, considerando os oito módulos de aplicação; não inclui a cobertura do JavaScript, dos caminhos de execução nem do navegador. Para reproduzir opcionalmente:
+### Reproduzir a cobertura (opcional)
 
-```sh
+```bash
 python -m pip install coverage
 python -m coverage run --source=app,models,services,persistence,extensions,restore,inventory,views21 -m unittest discover -s tests -v
 python -m coverage report -m
 ```
 
-O workflow GitHub Actions está configurado para Linux/Python 3.10 e 3.12, Windows/Python 3.14 e Node 22. Ainda não foi executado no GitHub. Não se afirma que a versão 2.1 foi testada no Windows local ou no Codespaces do acadêmico; as correções anteriores foram preservadas.
+### Resultado do GitHub Actions
+
+Execução nº 1, commit `b200ad5`, branch `main`, em 30/11/2026. Duração total registrada: 1 minuto e 16 segundos.
+
+| Job | Resultado |
+|---|---|
+| Ubuntu / Python 3.10 | Aprovado |
+| Ubuntu / Python 3.12 | Aprovado |
+| Windows / Python 3.14 | Aprovado |
+| JavaScript (Node.js 22 configurado) | Aprovado |
+
+Os quatro jobs foram concluídos com sucesso. Os quatro avisos de descontinuação do runtime Node.js 20 das ações do GitHub são itens de manutenção futura, não falhas da aplicação. Consulte os [logs de integração contínua](https://github.com/vmunizx/Hotel-Scalibur-TED-4/actions) para os resultados detalhados de cada execução.
 
 ### Testes opcionais de navegador
 
-A suíte `browser_tests/test_ui.py` exercita cinco cenários reais com Playwright. Sua execução exige instalação opcional em ambiente autorizado; não é necessária para executar a aplicação. A tentativa durante o desenvolvimento foi bloqueada pelo ambiente (ERR_BLOCKED_BY_ADMINISTRATOR), portanto a validação visual e da integração do JavaScript com o navegador está pendente.
+A suíte Playwright possui cinco cenários. Sua execução automatizada não foi concluída no ambiente de desenvolvimento devido a restrições administrativas. Em ambiente autorizado, pode ser executada com:
 
-```sh
+```bash
 python -m pip install playwright
 python -m playwright install chromium
 python browser_tests/test_ui.py
 ```
 
-Se um navegador Chromium autorizado já estiver instalado, `SCALIBUR_CHROMIUM` pode indicar seu executável. Não tente contornar restrições administrativas. Veja [roteiro de validação manual](docs/VALIDACAO_V21.md).
+A variável `SCALIBUR_CHROMIUM` pode apontar para um Chromium autorizado já instalado. Não contorne restrições administrativas. Consulte [o roteiro de validação](docs/VALIDACAO_V21.md).
 
-## Arquitetura
+## 7. Evidências de validação prática
 
-- `models.py`: seis conceitos de domínio da SRS, subclasses de Usuario, encapsulamento e métodos especiais.
-- `services.py`: regras de negócio da linha de base; `extensions.py`: SistemaV2; `inventory.py`: SistemaV21, herda os serviços e implementa pesquisa/paginação/retirada; `views21.py`: componentes HTML de estoque.
-- `persistence.py`: SQLite, conexões fechadas explicitamente, transações, hashes scrypt e índices adicionais. `restore.py` recupera backup em novo arquivo.
-- `app.py`: HTTP, sessão, CSRF, autorização, rotas HTML/JSON.
-- `static/`: CSS responsivo, JavaScript do cliente e validação pura.
-- `tests/`, `js_tests/` e `browser_tests/`: testes Python, lógica do cliente e testes opcionais de navegador.
-- `docs/`: UML, rastreabilidade, controle de mudanças, roteiros e evidências. Os roteiros DEFESA e DEFESA_V2 são históricos. Use a documentação V21 para a revisão atual.
+Em 30/11/2026, a demonstração no Codespaces confirmou:
 
-## Backup e recuperação
+| Cenário | Resultado observado |
+|---|---|
+| Cabeçalho e menu lateral | Navegação sem sobreposição e rolagem independente |
+| Pesquisa e filtro | Consulta por nome, código P002 e estoque baixo |
+| Paginação | 11 produtos distribuídos em duas páginas, com limite de 10 |
+| Entrada e retirada | Saldo de P002 passou de 28 para 48 e depois para 38 unidades |
+| Estoque insuficiente | Solicitação de 40 unidades bloqueada, sem baixa indevida |
+| Notificação contextual | Mensagem na própria tela, quantidade e motivo preservados |
+| Histórico | Movimentações válidas e justificativa registradas |
+| Permissões | Atendente impedido de acessar diretamente o estoque administrativo |
+| Auditoria | Eventos com usuário, data, ação e referência |
+| CSV | Oito movimentações exportadas e abertas no Excel |
+| Backup | Arquivo criado e verificação SQLite retornou `ok` |
 
-O gestor pode criar cópias consistentes na tela Backup. O arquivo é salvo na pasta `backups/` ao lado do banco. Pare a aplicação antes de recuperar e escolha um destino inexistente:
+A validação manual não equivale a homologação comercial. Permanecem pendentes a verificação manual de todas as unidades, o teste visual de cliques duplicados e a restauração manual em banco separado.
 
-```sh
+## 8. Segurança, dados e recuperação
+
+A aplicação emprega autenticação com hash scrypt, sessão com expiração, proteção CSRF, autorização no servidor e transações SQLite. A baixa integrada do consumo utiliza chave de idempotência. Outros formulários possuem bloqueio temporário de envio, mas não garantem idempotência persistente; em caso de falha de rede, consulte o histórico antes de repetir uma operação.
+
+O gestor pode gerar backups na interface. Os arquivos ficam na pasta `backups/` ao lado do banco utilizado. Para recuperar, encerre o servidor e escolha um destino inexistente:
+
+```bash
 python restore.py data/backups/scalibur-EXEMPLO.db data/recuperado.db
 python app.py --db data/recuperado.db
 ```
 
-Substitua o nome de exemplo pelo nome real do backup. Bancos, ZIPs, CSVs, segredos e cópias de segurança não devem ser publicados. O ZIP 2.1 não contém nenhum banco. O teste de atualização com um banco sintético da versão 2.0.2 manteve todo o conteúdo das sete tabelas; veja `docs/validacao_migracao.txt`.
+Substitua o nome de exemplo pelo nome verdadeiro do backup. Não sobrescreva o banco original. A atualização da base sintética 2.0.2 preservou os registros das sete tabelas existentes; dois índices auxiliares foram acrescentados. Consulte `docs/validacao_migracao.txt` e [as instruções de atualização](docs/ATUALIZACAO_2_1.md).
 
-## Limitações e privacidade
+Não publique bancos de dados, backups, arquivos ZIP, credenciais reais, dados pessoais ou exportações contendo informações confidenciais. As cópias guardadas apenas no Codespaces podem ser perdidas se o ambiente for excluído.
 
-Protótipo acadêmico, sem implantação, homologação ou garantias de produção. `http.server` permanece local; no Codespaces use porta privada. Não há WhatsApp, IA, reservas, pagamentos ou dados reais de hóspedes: RC01–RC06 da TED 4 são candidatos. Não há medição formal de usabilidade nem do p95 de desempenho; a paginação e o fluxo assíncrono não provam economia de cache ou de tráfego. O repositório deve ficar privado enquanto houver documentos ou histórico com identificação acadêmica. A identificação pessoal foi retirada da interface e deste README da versão 2.1; PDFs acadêmicos originais são entregues separadamente, não no repositório público.
+## 9. Documentação técnica
+
+- [Matriz de rastreabilidade](docs/RASTREABILIDADE.md)
+- [Diagramas UML](docs/UML.md)
+- [Controle de mudanças 2.1](docs/MUDANCAS_V21.md)
+- [Roteiro de validação](docs/VALIDACAO_V21.md)
+- [Resultados Python](docs/resultado_testes.txt)
+- [Resultados JavaScript](docs/resultado_js.txt)
+- [Relatório de cobertura](docs/cobertura.txt)
+- [Validação da migração](docs/validacao_migracao.txt)
+- [Validação de navegador](docs/validacao_navegador.txt)
+
+Os relatórios anteriores são evidências históricas de desenvolvimento; a TED 4 revisão 4.0 consolida os resultados finais e é entregue separadamente. Os roteiros de defesa de versões anteriores não substituem a documentação atual.
+
+## 10. Limitações e evolução futura
+
+O protótipo utiliza `http.server` e não constitui uma implantação de produção. A paginação limita os registros retornados, mas consultas de contagem e pesquisa podem percorrer a base; a seleção de produtos no consumo ainda carrega os itens ativos. Quantidades são inteiras, e alterar a unidade de medida não converte saldos históricos. Sem JavaScript, o fluxo HTML tradicional continua disponível. Não há medição formal de desempenho p95, economia de cache, tráfego ou usabilidade com funcionários do hotel.
+
+Melhorias futuras propostas:
+
+- Datas no padrão brasileiro e identificação mais amigável das movimentações.
+- Aprimoramento da gestão de unidades e validação de conversões.
+- Exportação profissional XLSX e filtros adicionais na auditoria.
+- Download e verificação de backups pela interface.
+- Aviso de expiração de sessão e manutenção das ações do GitHub.
+- Avaliação de integrações com WhatsApp e inteligência artificial, condicionada à validação de escopo (RC01–RC06 da TED 4).
+
+Reservas, pagamentos, emissão fiscal e integrações externas não fazem parte da versão entregue. Nenhum dado real de hóspedes deve ser utilizado no ambiente de demonstração.
+
+---
+
+**UNIBALSAS · Análise e Desenvolvimento de Sistemas · Projeto acadêmico individual · 2026**
