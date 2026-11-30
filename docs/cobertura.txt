@@ -1,0 +1,12 @@
+Name             Stmts   Miss  Cover   Missing
+----------------------------------------------
+app.py             164     11    93%   113, 133-137, 154, 164-167
+extensions.py       62      0   100%
+inventory.py        56      0   100%
+models.py           70      0   100%
+persistence.py      30      0   100%
+restore.py          15      1    93%   17
+services.py         94      6    94%   9, 41-44, 75
+views21.py          44      0   100%
+----------------------------------------------
+TOTAL              535     18    97%

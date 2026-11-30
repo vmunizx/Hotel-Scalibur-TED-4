@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: quantidade inteira positiva; rejeita vazio, decimal, negativo, expoente e excesso
+ok 1 - quantidade inteira positiva; rejeita vazio, decimal, negativo, expoente e excesso
+  ---
+  duration_ms: 1.285776
+  type: 'test'
+  ...
+# Subtest: saldo insuficiente retorna aviso com valores e nenhuma mutação
+ok 2 - saldo insuficiente retorna aviso com valores e nenhuma mutação
+  ---
+  duration_ms: 0.810597
+  type: 'test'
+  ...
+# Subtest: quantidades do mesmo produto são somadas antes de validar
+ok 3 - quantidades do mesmo produto são somadas antes de validar
+  ---
+  duration_ms: 0.368258
+  type: 'test'
+  ...
+# Subtest: produtos diferentes não somam saldos entre si
+ok 4 - produtos diferentes não somam saldos entre si
+  ---
+  duration_ms: 0.134163
+  type: 'test'
+  ...
+# Subtest: saldo igual ao mínimo gera aviso sem bloquear operação
+ok 5 - saldo igual ao mínimo gera aviso sem bloquear operação
+  ---
+  duration_ms: 0.251551
+  type: 'test'
+  ...
+# Subtest: ausência de produto, quantidade inválida e limite agregado são sinalizados
+ok 6 - ausência de produto, quantidade inválida e limite agregado são sinalizados
+  ---
+  duration_ms: 0.144769
+  type: 'test'
+  ...
+# Subtest: gate bloqueia segundo envio até terminar o primeiro
+ok 7 - gate bloqueia segundo envio até terminar o primeiro
+  ---
+  duration_ms: 0.179091
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.518249

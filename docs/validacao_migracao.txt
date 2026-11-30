@@ -1,0 +1,12 @@
+Verificação de atualização: base sintética criada pelo ZIP 2.0.2 original; aberta pela versão 2.1.
+usuarios: 2 registros antes e 2 depois; conteúdo integral idêntico.
+produtos: 4 registros antes e 4 depois; conteúdo integral idêntico.
+referencias: 3 registros antes e 3 depois; conteúdo integral idêntico.
+consumos: 1 registros antes e 1 depois; conteúdo integral idêntico.
+itens: 2 registros antes e 2 depois; conteúdo integral idêntico.
+movimentos: 6 registros antes e 6 depois; conteúdo integral idêntico.
+auditoria: 10 registros antes e 10 depois; conteúdo integral idêntico.
+PRAGMA integrity_check: ok
+Índices adicionais: idx_produtos_nome_id, idx_movimentos_produto_id
+Autenticação anterior e consulta de produtos preservadas.
+RESULTADO: OK. Não foi utilizada a base real do Codespaces do acadêmico.

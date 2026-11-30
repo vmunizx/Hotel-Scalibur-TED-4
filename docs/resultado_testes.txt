@@ -1,0 +1,180 @@
+test_ct01_referencia (test_sistema.TestSistema.test_ct01_referencia) ... ok
+test_ct02_inativo (test_sistema.TestSistema.test_ct02_inativo) ... ok
+test_ct02_quantidade (test_sistema.TestSistema.test_ct02_quantidade) ... ok
+test_ct03_falha_gravacao (test_sistema.TestSistema.test_ct03_falha_gravacao) ... ok
+test_ct03_idempotencia (test_sistema.TestSistema.test_ct03_idempotencia) ... ok
+test_ct03_rollback (test_sistema.TestSistema.test_ct03_rollback) ... ok
+test_ct04_entrada (test_sistema.TestSistema.test_ct04_entrada) ... ok
+test_ct04_persistencia (test_sistema.TestSistema.test_ct04_persistencia) ... ok
+test_ct04_produto (test_sistema.TestSistema.test_ct04_produto) ... ok
+test_ct05_periodo (test_sistema.TestSistema.test_ct05_periodo) ... ok
+test_ct06_permissoes (test_sistema.TestSistema.test_ct06_permissoes) ... ok
+test_ct07_alerta (test_sistema.TestSistema.test_ct07_alerta) ... ok
+test_ct08_agregacao (test_sistema.TestSistema.test_ct08_agregacao) ... ok
+test_ct09_concorrencia (test_sistema.TestSistema.test_ct09_concorrencia) ... ok
+test_ct09_reenvio_concorrente (test_sistema.TestSistema.test_ct09_reenvio_concorrente) ... ok
+test_ct10_estorno (test_sistema.TestSistema.test_ct10_estorno) ... ok
+test_modelos (test_sistema.TestSistema.test_modelos) ... ok
+test_atendente_admin (test_v2.TestV2.test_atendente_admin) ... ok
+test_auditoria_movimentos (test_v2.TestV2.test_auditoria_movimentos) ... ok
+test_auditoria_rollback (test_v2.TestV2.test_auditoria_rollback) ... ok
+test_autobloqueio (test_v2.TestV2.test_autobloqueio) ... ok
+test_backup_recuperacao (test_v2.TestV2.test_backup_recuperacao) ... ok
+test_conta_inexistente (test_v2.TestV2.test_conta_inexistente) ... ok
+test_csv (test_v2.TestV2.test_csv) ... ok
+test_csv_vazio (test_v2.TestV2.test_csv_vazio) ... ok
+test_desativar (test_v2.TestV2.test_desativar) ... ok
+test_item_invalido (test_v2.TestV2.test_item_invalido) ... ok
+test_login_duplicado (test_v2.TestV2.test_login_duplicado) ... ok
+test_modelo_minimo (test_v2.TestV2.test_modelo_minimo) ... ok
+test_modelo_vazio (test_v2.TestV2.test_modelo_vazio) ... ok
+test_novo_usuario (test_v2.TestV2.test_novo_usuario) ... ok
+test_paginacao_historico (test_v2.TestV2.test_paginacao_historico) ... ok
+test_paginacao_movimentos (test_v2.TestV2.test_paginacao_movimentos) ... ok
+test_painel_dados (test_v2.TestV2.test_painel_dados) ... ok
+test_painel_vazio (test_v2.TestV2.test_painel_vazio) ... ok
+test_perfil_invalido (test_v2.TestV2.test_perfil_invalido) ... ok
+test_restore_incompativel (test_v2.TestV2.test_restore_incompativel) ... ok
+test_restore_nao_sobrescreve (test_v2.TestV2.test_restore_nao_sobrescreve) ... ok
+test_seed_preserva_conta (test_v2.TestV2.test_seed_preserva_conta) ... ok
+test_senha_curta (test_v2.TestV2.test_senha_curta) ... ok
+test_senha_hash (test_v2.TestV2.test_senha_hash) ... ok
+test_troca_senha (test_v2.TestV2.test_troca_senha) ... ok
+test_usuarios_sem_hash (test_v2.TestV2.test_usuarios_sem_hash) ... ok
+test_backup_http (test_v2.TestWebV2.test_backup_http) ... 127.0.0.1 - - [30/Nov/2026 12:07:21] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:21] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:21] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:21] "POST /backup HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:21] "GET /backup HTTP/1.1" 200 -
+ok
+test_criar_usuario_http (test_v2.TestWebV2.test_criar_usuario_http) ... 127.0.0.1 - - [30/Nov/2026 12:07:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:22] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:22] "POST /usuario HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:22] "GET /usuarios HTTP/1.1" 200 -
+ok
+test_exportar_http (test_v2.TestWebV2.test_exportar_http) ... 127.0.0.1 - - [30/Nov/2026 12:07:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:23] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:23] "GET /exportar?inicio=2026-11-30&fim=2026-11-30 HTTP/1.1" 200 -
+ok
+test_permissao_csrf_valido (test_v2.TestWebV2.test_permissao_csrf_valido) ... 127.0.0.1 - - [30/Nov/2026 12:07:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:23] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:23] "POST /produto HTTP/1.1" 403 -
+ok
+test_rotas_admin (test_v2.TestWebV2.test_rotas_admin) ... 127.0.0.1 - - [30/Nov/2026 12:07:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "GET /usuarios HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "GET /auditoria HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "GET /backup HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "GET /estoque HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "GET /relatorio HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:24] "GET /consumo HTTP/1.1" 200 -
+ok
+test_rotas_negadas (test_v2.TestWebV2.test_rotas_negadas) ... 127.0.0.1 - - [30/Nov/2026 12:07:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "GET /usuarios HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "GET /auditoria HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "GET /backup HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "GET /exportar HTTP/1.1" 403 -
+ok
+test_sessao_revogada (test_v2.TestWebV2.test_sessao_revogada) ... 127.0.0.1 - - [30/Nov/2026 12:07:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "POST /usuario-editar HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:25] "GET / HTTP/1.1" 200 -
+ok
+test_dashboard_limitado (test_v21.TestHttp21.test_dashboard_limitado) ... 127.0.0.1 - - [30/Nov/2026 12:07:26] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:26] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:26] "GET / HTTP/1.1" 200 -
+ok
+test_favicon_preserva_token (test_v21.TestHttp21.test_favicon_preserva_token) ... 127.0.0.1 - - [30/Nov/2026 12:07:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:27] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [30/Nov/2026 12:07:27] "GET /desconhecido HTTP/1.1" 404 -
+127.0.0.1 - - [30/Nov/2026 12:07:27] "POST /login HTTP/1.1" 200 -
+ok
+test_formulario_acao_individual (test_v21.TestHttp21.test_formulario_acao_individual) ... 127.0.0.1 - - [30/Nov/2026 12:07:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:27] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:27] "GET /estoque?gerenciar=P1 HTTP/1.1" 200 -
+ok
+test_global_js_e_estilo (test_v21.TestHttp21.test_global_js_e_estilo) ... 127.0.0.1 - - [30/Nov/2026 12:07:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:28] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:28] "GET /consumo HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:28] "GET /ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:28] "GET /style.css HTTP/1.1" 200 -
+ok
+test_json_csrf_e_acesso (test_v21.TestHttp21.test_json_csrf_e_acesso) ... 127.0.0.1 - - [30/Nov/2026 12:07:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /retirada HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /retirada HTTP/1.1" 403 -
+ok
+test_json_erro_preserva_chave_idempotente (test_v21.TestHttp21.test_json_erro_preserva_chave_idempotente) ... 127.0.0.1 - - [30/Nov/2026 12:07:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "GET /consumo HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /consumo HTTP/1.1" 400 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /consumo HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:29] "POST /consumo HTTP/1.1" 200 -
+ok
+test_json_retirada (test_v21.TestHttp21.test_json_retirada) ... 127.0.0.1 - - [30/Nov/2026 12:07:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:30] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:30] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:30] "POST /retirada HTTP/1.1" 200 -
+ok
+test_lista_paginada_e_filtro (test_v21.TestHttp21.test_lista_paginada_e_filtro) ... 127.0.0.1 - - [30/Nov/2026 12:07:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:31] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:31] "GET /estoque?limite=5&pagina=2&busca=Suco HTTP/1.1" 200 -
+ok
+test_login_json_erro_e_sucesso (test_v21.TestHttp21.test_login_json_erro_e_sucesso) ... 127.0.0.1 - - [30/Nov/2026 12:07:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:31] "POST /login HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 12:07:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:31] "POST /login HTTP/1.1" 200 -
+ok
+test_rotas_separadas (test_v21.TestHttp21.test_rotas_separadas) ... 127.0.0.1 - - [30/Nov/2026 12:07:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:32] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:32] "GET /produtos HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:32] "GET /estoque HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 12:07:32] "GET /movimentos HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:32] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:32] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:32] "GET /estoque HTTP/1.1" 200 -
+ok
+test_atendente_somente_consulta (test_v21.TestInventario21.test_atendente_somente_consulta) ... ok
+test_atualizacao_preserva_tabelas_e_contas (test_v21.TestInventario21.test_atualizacao_preserva_tabelas_e_contas) ... ok
+test_filtros (test_v21.TestInventario21.test_filtros) ... ok
+test_limites_invalidos (test_v21.TestInventario21.test_limites_invalidos) ... ok
+test_mensagem_saldo_agregado_rollback (test_v21.TestInventario21.test_mensagem_saldo_agregado_rollback) ... ok
+test_paginas_sem_sobreposicao (test_v21.TestInventario21.test_paginas_sem_sobreposicao) ... ok
+test_pesquisa_acento_codigo_literal (test_v21.TestInventario21.test_pesquisa_acento_codigo_literal) ... ok
+test_reativacao_historico (test_v21.TestInventario21.test_reativacao_historico) ... ok
+test_retirada_auditada_e_estorno (test_v21.TestInventario21.test_retirada_auditada_e_estorno) ... ok
+test_retirada_invalida (test_v21.TestInventario21.test_retirada_invalida) ... ok
+test_unidade_antiga_preservada (test_v21.TestInventario21.test_unidade_antiga_preservada) ... ok
+test_unidade_padronizada (test_v21.TestInventario21.test_unidade_padronizada) ... ok
+test_vazio_e_pagina (test_v21.TestInventario21.test_vazio_e_pagina) ... ok
+test_acesso_e_csrf (test_web.TestWeb.test_acesso_e_csrf) ... 127.0.0.1 - - [30/Nov/2026 12:07:34] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:34] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:34] "GET /relatorio HTTP/1.1" 403 -
+127.0.0.1 - - [30/Nov/2026 12:07:34] "POST /produto HTTP/1.1" 403 -
+ok
+test_fluxo_web (test_web.TestWeb.test_fluxo_web) ... 127.0.0.1 - - [30/Nov/2026 12:07:35] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "POST /login HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "GET /estoque HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "POST /produto HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "POST /entrada HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "GET /consumo HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "POST /consumo HTTP/1.1" 303 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "GET /estoque HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 12:07:35] "GET /relatorio HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 75 tests in 20.153s
+
+OK

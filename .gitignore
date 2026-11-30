@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+.venv/
+
+.coverage
+htmlcov/
+backups/
+data/backups/
+*.sqlite*
+*.csv
+
+# Pacotes de atualização, segredos e arquivos locais
+*.zip
+.env
+.env.*
+*.log
+*.tmp
+.pytest_cache/
+
+# Arquivos privados e temporarios
+__pycache__/
+*.pyc
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.zip
+data/backups/
+.env
+.venv/
+.coverage
+htmlcov/
+node_modules/

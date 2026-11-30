@@ -1,0 +1,6 @@
+Verificação visual e integração real no navegador — estado
+Foi tentada a execução de browser_tests/test_ui.py com Playwright e Chromium durante o desenvolvimento.
+Os cinco cenários foram impedidos de navegar para o servidor local, com net::ERR_BLOCKED_BY_ADMINISTRATOR.
+Portanto, NÃO há aprovação de testes de renderização, Fetch API no navegador real ou responsividade nesta execução.
+A validação de regras JavaScript isoladas no Node.js e dos endpoints HTTP no Python foi executada separadamente.
+A suíte opcional de navegador acompanha o pacote para execução em ambiente autorizado. Veja o roteiro manual.
