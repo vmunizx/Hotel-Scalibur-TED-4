@@ -6,11 +6,24 @@
 ![Testes](https://img.shields.io/badge/suíte-82_testes-238636)
 [![Integração contínua](https://github.com/vmunizx/Hotel-Scalibur-TED-4/actions/workflows/tests.yml/badge.svg)](https://github.com/vmunizx/Hotel-Scalibur-TED-4/actions)
 
-Sistema de gestão operacional e controle de estoque desenvolvido como projeto acadêmico individual do curso de Análise e Desenvolvimento de Sistemas do Centro Universitário de Balsas — UNIBALSAS, na disciplina de Análise e Engenharia de Sistemas.
+Sistema de gestão operacional e controle de estoque desenvolvido como projeto acadêmico individual do curso de Análise e Desenvolvimento de Sistemas do Centro Universitário de Balsas — UNIBALSAS, integrando as disciplinas de Análise e Engenharia de Sistemas e Algoritmos e Programação Avançada.
 
-**Entrega acadêmica:** TED 4 — Documento Formal de Requisitos do Sistema, revisão 4.0.  
+**Entrega acadêmica:** TED 4 — Documento Formal de Requisitos do Sistema, revisão 4.0 (Análise e Engenharia de Sistemas), e TED 04 — Projeto Integrador: Sistema Orientado a Objetos com Testes de Unidade (Algoritmos e Programação Avançada).  
 **Versão do software:** 2.1.1 — Executivo Premium.  
 **Situação:** protótipo funcional validado em ambiente acadêmico, com dados sintéticos, sem homologação comercial pelo hotel.
+
+## Identificação acadêmica
+
+| Campo | Informação |
+|---|---|
+| Acadêmico | Vinicius Muniz Lopes dos Santos |
+| Matrícula (R.A.) | 26.1.14496 |
+| Instituição | Centro Universitário de Balsas — UNIBALSAS |
+| Curso | Análise e Desenvolvimento de Sistemas |
+| Disciplina I | Análise e Engenharia de Sistemas |
+| Disciplina II | Algoritmos e Programação Avançada |
+| Modalidade | Individual |
+| Ano | 2026 |
 
 ## 1. Objetivo
 
